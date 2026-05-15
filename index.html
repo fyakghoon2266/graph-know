@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>總經事件衝擊推演 Agent</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="知識圖譜互動區">
+        <header class="workspace-header">
+          <div>
+            <p class="eyebrow">Source Markdown + NetworkX GraphRAG</p>
+            <h1>總經事件衝擊推演 Agent</h1>
+          </div>
+          <div class="toolbar" aria-label="圖譜操作">
+            <button class="icon-button" id="resetGraph" type="button" title="重設 NetworkX 佈局" aria-label="重設 NetworkX 佈局">↺</button>
+            <button class="icon-button" id="centerFocus" type="button" title="聚焦起始事件" aria-label="聚焦起始事件">◎</button>
+          </div>
+        </header>
+
+        <section class="top-band" aria-label="查詢與統計">
+          <div class="query-strip">
+            <span class="query-label">查詢任務</span>
+            <p id="queryText"></p>
+          </div>
+          <div class="stats-bar" id="statsBar" aria-label="圖譜統計"></div>
+        </section>
+
+        <div class="graph-controls" aria-label="圖譜篩選">
+          <div class="legend-bar" id="legendBar"></div>
+          <div class="control-stack">
+            <label class="select-box">
+              <span>牽連層數</span>
+              <select id="highlightDepth">
+                <option value="1">只看 1 層</option>
+                <option value="2" selected>展開 2 層</option>
+                <option value="3">展開 3 層</option>
+                <option value="4">展開 4 層</option>
+              </select>
+            </label>
+            <label class="select-box">
+              <span>選擇節點</span>
+              <select id="nodeSelect"></select>
+            </label>
+            <label class="search-box">
+              <span>搜尋節點</span>
+              <input id="searchInput" type="search" autocomplete="off" placeholder="輸入事件、風險或影響節點">
+            </label>
+          </div>
+        </div>
+
+        <div class="graph-stage" id="graphStage">
+          <svg id="graphSvg" role="img" aria-label="由 NetworkX 產生佈局、可拖曳的事件知識圖譜"></svg>
+        </div>
+
+        <section class="node-panel" aria-label="節點內容">
+          <div class="panel-heading">
+            <span class="node-dot" id="selectedDot"></span>
+            <div>
+              <p class="panel-kicker" id="selectedLayer">起始事件</p>
+              <h2 id="selectedTitle">總經_IMF全球展望_2026</h2>
+            </div>
+          </div>
+          <div class="node-meta" id="nodeMeta"></div>
+          <p class="node-copy" id="selectedContent"></p>
+          <div class="link-list" id="selectedLinks"></div>
+        </section>
+      </section>
+
+      <aside class="report" aria-label="災情推演與節點清單">
+        <section class="report-header">
+          <p class="eyebrow">GraphRAG Agent Reasoning</p>
+          <h2>災情推演與應對建議</h2>
+        </section>
+
+        <section class="report-section">
+          <h3>事件摘要</h3>
+          <p id="reportOverview"></p>
+          <p class="source-note" id="sourceOverview"></p>
+        </section>
+
+        <section class="report-section impact direct">
+          <h3>直接衝擊：第一層連結</h3>
+          <div class="impact-list" id="directImpactList"></div>
+        </section>
+
+        <section class="report-section impact indirect">
+          <h3>間接衝擊：第二層連結</h3>
+          <div class="impact-list" id="indirectImpactList"></div>
+        </section>
+
+        <section class="report-section agent-explain" aria-label="AI Agent 路徑解釋">
+          <h3>AI Agent 路徑解釋</h3>
+          <p id="agentSummary"></p>
+          <ol class="path-list" id="agentPath"></ol>
+          <p class="agent-note" id="agentRecommendation"></p>
+        </section>
+
+        <section class="report-section">
+          <h3>建議動作</h3>
+          <ul id="recommendationList"></ul>
+        </section>
+
+        <section class="report-section">
+          <h3>風險與限制</h3>
+          <p>目前資料是由公開來源整理成 Markdown notes 後建圖，AI Agent 的解釋只根據節點內容與連結關係推演。若要用在真實決策，下一步應接入內部交易、曝險、客群與產品資料，並保留每一條結論的來源回溯。</p>
+        </section>
+
+        <section class="report-section muted">
+          <h3>節點索引</h3>
+          <div class="node-list" id="nodeList"></div>
+        </section>
+      </aside>
+    </main>
+
+    <script src="./graph-data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
